@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robot Ragdoll Mayhem</title>
+<style>
+:root{--panel:#101b28e8;--line:#ffffff24;--gold:#ffc45b}*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#101820;color:#f5f7fa;font-family:Inter,system-ui,Arial}
+canvas{display:block}#ui{position:fixed;inset:0;pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 15px;backdrop-filter:blur(10px);box-shadow:0 10px 30px #0005}
+#logo{position:absolute;top:14px;left:14px;font-weight:950;letter-spacing:1px;font-size:clamp(14px,2vw,22px)}
+#status{position:absolute;top:14px;right:14px;text-align:right;line-height:1.65;font-size:13px}
+#feed{position:absolute;top:90px;left:14px;max-width:280px;font-size:12px;color:#dce8f1}
+#hint{position:absolute;bottom:14px;left:14px;font-size:12px;color:#d6e1e9}
+#toast{position:absolute;top:23%;left:50%;transform:translateX(-50%);font-size:clamp(20px,4vw,38px);font-weight:950;text-shadow:0 4px 18px #000;text-align:center}
+#menu{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#203b52d9,#07111cf5);z-index:5}
+.card{width:min(94vw,560px);padding:28px;border-radius:20px;background:#101e2bed;border:1px solid #ffffff2b;box-shadow:0 28px 90px #000a;text-align:center}
+h1{font-size:clamp(34px,7vw,58px);line-height:.94;margin:0 0 12px;letter-spacing:-2px}
+.gold{color:var(--gold)}p{color:#c3d1dc;line-height:1.5}
+button,input,select{font:inherit;border-radius:10px;border:1px solid #ffffff25;padding:12px 14px}
+button{cursor:pointer;font-weight:850;background:var(--gold);color:#18212a;border:0}
+button.secondary{background:#263b4e;color:#f4f7fa;border:1px solid #ffffff28}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+input,select{background:#0b1520;color:#fff;min-width:0}
+#menu .row>*{flex:1}
+#mobile{position:absolute;right:14px;bottom:14px;display:none;gap:8px;pointer-events:auto}
+#mobile button{border-radius:50%;width:66px;height:66px;padding:0}
+#weaponbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}
+#weaponbar button{padding:9px 12px;font-size:12px;background:#172b3d;color:white;border:1px solid #ffffff30}
+#weaponbar button.active{background:var(--gold);color:#18212a}
+#pvp{position:absolute;top:80px;right:14px;pointer-events:auto}
+@media(pointer:coarse){#mobile{display:flex}#hint{max-width:45vw;font-size:10px}#weaponbar{bottom:88px}}
+</style></head><body>
+<div id="ui">
+ <div id="logo" class="panel">⚙ ROBOT RAGDOLL <span class="gold">MAYHEM</span></div>
+ <div id="status" class="panel">MODE <b id="modeText">CO-OP</b><br>PLAYERS <b id="players">1/10</b><br>ROBOTS <b id="robots">0</b><br>COINS <b id="coins">0</b><br>HEALTH <b id="health">100</b></div>
+ <div id="feed" class="panel">Welcome to the arena.</div><div id="toast"></div>
+ <div id="hint" class="panel">WASD move · Mouse look · Click attack · Space jump · 1–5 weapons · Esc unlock mouse</div>
+ <div id="weaponbar"></div><div id="mobile"><button id="mobileHit">HIT</button><button id="mobileJump">JUMP</button></div>
+ <div id="pvp"><button class="secondary" id="modeToggle">SWITCH TO PVP</button></div>
+</div>
+<div id="menu"><div class="card">
+ <h1>ROBOT RAGDOLL<br><span class="gold">MAYHEM</span></h1>
+ <p>A physics-powered robot brawler. Team up against robot waves or challenge other players.</p>
+ <div class="row"><input id="name" maxlength="16" placeholder="Player name" value="Player"><select id="region"><option>Public Arena</option></select></div>
+ <div class="row"><button id="join">JOIN ARENA</button><button class="secondary" id="solo">PRACTICE SOLO</button></div>
+ <p style="font-size:12px">Online multiplayer requires the game server to be deployed. Practice Solo works locally.</p>
+ <small style="color:#93a7b7">Up to 10 players · Co-op + PvP · 5 weapons</small>
+</div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/game.js"></script>
+</body></html>
